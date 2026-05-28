@@ -1,0 +1,63 @@
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+    <h1 class="mb-4">📝 CAs</h1>
+
+    <!-- Add CA Form -->
+    <div class="card border-0 shadow-sm p-4 mb-5">
+        <h3>Add New CA</h3>
+        <form action="/cas/add" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Module</label>
+                <input type="text" name="module" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">CA Name</label>
+                <input type="text" name="caName" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Date & Time</label>
+                <input type="datetime-local" name="dateTime" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Venue</label>
+                <input type="text" name="venue" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add CA</button>
+        </form>
+    </div>
+
+    <!-- CAs Table -->
+    <h3>All CAs</h3>
+    <% if (cas.length === 0) { %>
+        <p>No CAs added yet!</p>
+    <% } else { %>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Module</th>
+                    <th>CA Name</th>
+                    <th>Date & Time</th>
+                    <th>Venue</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% cas.forEach((ca, index) => { %>
+                <tr>
+                    <td><%= ca.module %></td>
+                    <td><%= ca.caName %></td>
+                    <td><%= ca.dateTime %></td>
+                    <td><%= ca.venue %></td>
+                    <td>
+                        <a href="/cas/edit/<%= index %>" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="/cas/delete/<%= index %>" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

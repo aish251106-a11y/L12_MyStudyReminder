@@ -1,0 +1,54 @@
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+    <h1 class="mb-4">📋 Weekly Deliverables</h1>
+    <div class="card border-0 shadow-sm p-4 mb-5">
+        <h3>Add New Deliverable</h3>
+        <form action="/deliverables/add" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Module</label>
+                <input type="text" name="module" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Task Name</label>
+                <input type="text" name="taskName" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Deadline</label>
+                <input type="datetime-local" name="deadline" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Deliverable</button>
+        </form>
+    </div>
+
+    <h3>All Deliverables</h3>
+    <% if (deliverables.length === 0) { %>
+        <p>No deliverables added yet!</p>
+    <% } else { %>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Module</th>
+                    <th>Task Name</th>
+                    <th>Deadline</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% deliverables.forEach((deliverable, index) => { %>
+                <tr>
+                    <td><%= deliverable.module %></td>
+                    <td><%= deliverable.taskName %></td>
+                    <td><%= deliverable.deadline %></td>
+                    <td>
+                        <a href="/deliverables/edit/<%= index %>" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="/deliverables/delete/<%= index %>" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>

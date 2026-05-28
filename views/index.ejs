@@ -1,0 +1,25 @@
+<%- include('partials/navbar') %>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Welcome to MyStudyReminder 📚</h1>
+    <p class="text-center">Track your CAs and weekly deliverables all in one place!</p>
+
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm p-4">
+                <h3>📝 Upcoming CAs</h3>
+                <p>You have <strong><%= cas.length %></strong> CA(s) tracked.</p>
+                <a href="/cas" class="btn btn-primary">View CAs</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm p-4">
+                <h3>📋 Weekly Deliverables</h3>
+                <p>You have <strong><%= deliverables.length %></strong> deliverable(s) tracked.</p>
+                <a href="/deliverables" class="btn btn-primary">View Deliverables</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
